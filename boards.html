@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Boards</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 24px; }
+    ul { padding-left: 18px; }
+    input, button { font-size: 14px; padding: 6px 8px; }
+  </style>
+  </head>
+<body>
+  <h1>Boards</h1>
+  <ul>
+    {{range .Names}}
+      <li><a href="/boards/{{.}}">{{.}}</a></li>
+    {{else}}
+      <li>No boards yet.</li>
+    {{end}}
+  </ul>
+
+  <h2>Create Board</h2>
+  <form method="POST" action="/boards">
+    <input name="name" placeholder="BoardName (letters, numbers, _ -)" required>
+    <button type="submit">Create</button>
+  </form>
+</body>
+</html>
+

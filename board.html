@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Board {{.Board.Name}}</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 24px; }
+    a { text-decoration: none; }
+    .column { float: left; width: 30%; margin-right: 2%; }
+    .column h3 { margin-top: 0; }
+    .card { border: 1px solid #ccc; padding: 8px; margin: 6px 0; border-radius: 4px; background: #fafafa; }
+    .clearfix::after { content: ""; display: table; clear: both; }
+    input, select, textarea, button { font-size: 14px; }
+    textarea { width: 100%; }
+  </style>
+</head>
+<body>
+  <p><a href="/boards">&larr; All boards</a></p>
+  <h1>Board: {{.Board.Name}}</h1>
+
+  <h2>Add Story</h2>
+  <form method="POST" action="/boards/{{.Board.Name}}/stories">
+    <div><input name="title" placeholder="Title" required></div>
+    <div><textarea name="description" rows="4" cols="60" placeholder="Description"></textarea></div>
+    <div><button type="submit">Add</button></div>
+  </form>
+
+  <div class="clearfix">
+    <div class="column">
+      <h3>To Do</h3>
+      {{range .Todos}}
+        <div class="card">
+          <strong>#{{.ID}} {{.Title}}</strong><br>
+          <div>{{.Description}}</div>
+          <form method="POST" action="/boards/{{$.Board.Name}}/stories/{{.ID}}/move">
+            <label>Move to:
+              <select name="status">
+                <option value="todo">To Do</option>
+                <option value="doing">Doing</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+            <button type="submit">Move</button>
+          </form>
+        </div>
+      {{else}}
+        <p>Empty</p>
+      {{end}}
+    </div>
+
+    <div class="column">
+      <h3>Doing</h3>
+      {{range .Doing}}
+        <div class="card">
+          <strong>#{{.ID}} {{.Title}}</strong><br>
+          <div>{{.Description}}</div>
+          <form method="POST" action="/boards/{{$.Board.Name}}/stories/{{.ID}}/move">
+            <label>Move to:
+              <select name="status">
+                <option value="todo">To Do</option>
+                <option value="doing" selected>Doing</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+            <button type="submit">Move</button>
+          </form>
+        </div>
+      {{else}}
+        <p>Empty</p>
+      {{end}}
+    </div>
+
+    <div class="column">
+      <h3>Done</h3>
+      {{range .Done}}
+        <div class="card">
+          <strong>#{{.ID}} {{.Title}}</strong><br>
+          <div>{{.Description}}</div>
+          <form method="POST" action="/boards/{{$.Board.Name}}/stories/{{.ID}}/move">
+            <label>Move to:
+              <select name="status">
+                <option value="todo">To Do</option>
+                <option value="doing">Doing</option>
+                <option value="done" selected>Done</option>
+              </select>
+            </label>
+            <button type="submit">Move</button>
+          </form>
+        </div>
+      {{else}}
+        <p>Empty</p>
+      {{end}}
+    </div>
+  </div>
+
+</body>
+</html>
+

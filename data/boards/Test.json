@@ -1,0 +1,12 @@
+{
+  "name": "Test",
+  "nextId": 2,
+  "stories": [
+    {
+      "id": 1,
+      "title": "My Story",
+      "description": "Test Test",
+      "status": "done"
+    }
+  ]
+}
